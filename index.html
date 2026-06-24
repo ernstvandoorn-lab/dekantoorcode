@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Kantoorcode</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --black: #111111;
+      --white: #f9f7f3;
+      --grey: #e8e5df;
+      --mid: #888;
+      --border: 2px solid #111;
+    }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER */
+    header {
+      border-bottom: var(--border);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 100;
+      gap: 0;
+    }
+    .logo {
+      font-family: 'Abril Fatface', serif;
+      font-size: 1.4rem;
+      text-decoration: none;
+      color: var(--black);
+      flex-shrink: 0;
+      margin-right: 32px;
+    }
+    nav { display: flex; border-left: 1px solid var(--grey); flex: 1; }
+    nav a {
+      display: block;
+      padding: 0 22px;
+      height: 72px;
+      line-height: 72px;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--mid);
+      border-right: 1px solid var(--grey);
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    nav a:hover, nav a.active { color: var(--black); background: var(--grey); }
+    .cart-btn {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 10px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: opacity 0.15s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cart-btn:hover { opacity: 0.75; }
+    .cart-count {
+      background: var(--white);
+      color: var(--black);
+      border-radius: 50%;
+      width: 20px; height: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700;
+    }
+
+    /* PAGES */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* SHIPPING BAR */
+    .shipping-bar {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 10px;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .shipping-bar span { color: #666; margin: 0 10px; }
+
+    /* HERO */
+    .hero {
+      padding: 80px 40px 64px;
+      border-bottom: var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: end;
+    }
+    .hero-title {
+      font-family: 'Abril Fatface', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--mid);
+      line-height: 1.75;
+    }
+    .hero-meta {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--mid);
+      margin-top: 24px;
+    }
+
+    /* SECTION LABEL */
+    .section-label {
+      padding: 18px 40px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--mid);
+      border-bottom: 1px solid var(--grey);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* GRID — 3 kolommen met ruimte */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      padding: 48px 60px;
+      background: var(--white);
+    }
+    .card {
+      border: 1px solid var(--grey);
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.2s;
+      overflow: hidden;
+    }
+    .card:hover { background: var(--grey); box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .card-img-wrap {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      user-select: none;
+    }
+    .card-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      transition: transform 0.5s ease;
+    }
+    /* Zoom ver genoeg in zodat alle randen verdwijnen */
+    .card:hover .card-img-wrap img { transform: scale(1.12); }
+    .card-img-wrap::after {
+      content: '© De Kantoorcode';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%) rotate(-30deg);
+      font-family: 'Abril Fatface', serif;
+      font-size: 1rem;
+      color: rgba(0,0,0,0.12);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .card-body { padding: 16px 20px 20px; }
+    .card-title { font-family: 'Abril Fatface', serif; font-size: 0.95rem; line-height: 1.2; margin-bottom: 4px; }
+    .card-price { font-size: 0.75rem; color: var(--mid); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(17,17,17,0.85);
+      z-index: 200;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--white);
+      max-width: 960px; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      border: var(--border);
+      max-height: 92vh; overflow-y: auto;
+    }
+    .modal-img-section { display: flex; flex-direction: column; }
+    .modal-img-wrap {
+      position: relative; aspect-ratio: 1;
+      overflow: hidden; user-select: none; flex-shrink: 0;
+    }
+    .modal-img-wrap img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .modal-img-wrap::after {
+      content: '© De Kantoorcode';
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%) rotate(-30deg);
+      font-family: 'Abril Fatface', serif;
+      font-size: 1.2rem; color: rgba(0,0,0,0.11);
+      white-space: nowrap; pointer-events: none;
+    }
+    .sfeer-wrap {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--grey);
+      min-height: 220px;
+      display: flex; align-items: center; justify-content: center;
+
+      /* Kantoorwand — licht gebroken wit met subtiele textuur */
+      background:
+        radial-gradient(ellipse at 30% 0%, rgba(255,255,255,0.6) 0%, transparent 60%),
+        linear-gradient(180deg, #dfe0de 0%, #d8d9d7 100%);
+    }
+
+    /* Lichtspot van schuin boven links */
+    .sfeer-wrap::before {
+      content: '';
+      position: absolute;
+      top: -40px; left: -20px;
+      width: 200px; height: 200px;
+      background: radial-gradient(ellipse at 30% 20%, rgba(255,255,248,0.55) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sfeer-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 20px 20px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Witte lijst — zoomed out, realistisch aan muur */
+    .sfeer-frame {
+      display: inline-block;
+      position: relative;
+      width: 42%; /* kleiner = meer muur zichtbaar = meer uitzoomed */
+
+      /* Witte houten lijst — gelaagd */
+      background: #f8f6f2;
+      padding: 9px;
+      border-top: 1px solid #ede9e3;
+      border-left: 1px solid #ede9e3;
+      border-right: 1px solid #ccc8c2;
+      border-bottom: 1px solid #ccc8c2;
+
+      /* Schaduw: schuin boven-links licht → schaduw rechtsonder */
+      box-shadow:
+        -1px -1px 0 rgba(255,255,255,0.9),   /* lichtreflectie linksboven */
+        1px 1px 0 rgba(0,0,0,0.08),
+        4px 6px 0 rgba(0,0,0,0.06),
+        8px 14px 28px rgba(0,0,0,0.22),       /* hoofdschaduw muur */
+        12px 18px 40px rgba(0,0,0,0.10);      /* zachte randschaduw */
+    }
+
+    /* Binnenkant passepartout */
+    .sfeer-frame::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .sfeer-frame img { display: block; width: 100%; pointer-events: none; position: relative; z-index: 0; }
+
+    /* Schaduw op de muur onder/rechts van lijst */
+    .sfeer-frame::after {
+      content: '';
+      position: absolute;
+      top: 8px; left: 8px;
+      right: -20px; bottom: -20px;
+      background: radial-gradient(ellipse at 20% 20%, rgba(0,0,0,0.12) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .sfeer-label {
+      font-size: 0.63rem; color: #aaa;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      margin-top: 18px; font-style: italic;
+    }
+    .modal-content { padding: 36px; display: flex; flex-direction: column; }
+    .modal-close {
+      align-self: flex-end; background: none; border: none;
+      font-size: 1.3rem; cursor: pointer; color: var(--black); margin-bottom: 20px;
+    }
+    .modal-title { font-family: 'Abril Fatface', serif; font-size: 1.7rem; line-height: 1.15; margin-bottom: 8px; }
+    .modal-desc { font-size: 0.82rem; color: var(--mid); margin-bottom: 28px; line-height: 1.65; }
+    .size-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mid); margin-bottom: 10px; }
+    .size-options { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .size-btn {
+      border: 1.5px solid var(--black); background: none;
+      padding: 10px 16px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+      cursor: pointer; transition: all 0.15s;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .size-btn span { font-size: 0.68rem; color: var(--mid); }
+    .size-btn.active, .size-btn:hover { background: var(--black); color: var(--white); }
+    .size-btn.active span, .size-btn:hover span { color: rgba(255,255,255,0.55); }
+    .add-btn {
+      background: var(--black); color: var(--white); border: none;
+      padding: 15px 28px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: opacity 0.15s; margin-top: auto;
+    }
+    .add-btn:hover { opacity: 0.75; }
+    .modal-note { font-size: 0.68rem; color: var(--mid); margin-top: 10px; line-height: 1.6; }
+
+    /* CART PANEL */
+    .cart-panel {
+      position: fixed; top: 0; right: 0;
+      width: 400px; height: 100vh;
+      background: var(--white);
+      border-left: var(--border);
+      z-index: 300;
+      display: flex; flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--grey);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cart-header h2 { font-family: 'Abril Fatface', serif; font-size: 1.2rem; }
+    .close-cart { background: none; border: none; font-size: 1.3rem; cursor: pointer; }
+    .cart-items { flex: 1; overflow-y: auto; padding: 12px 24px; }
+    .cart-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid var(--grey);
+    }
+    .cart-item img { width: 60px; height: 60px; object-fit: cover; border: 1px solid var(--grey); pointer-events: none; }
+    .cart-item-info { flex: 1; }
+    .cart-item-title { font-family: 'Abril Fatface', serif; font-size: 0.85rem; margin-bottom: 2px; }
+    .cart-item-meta { font-size: 0.72rem; color: var(--mid); }
+    .cart-item-remove { background: none; border: none; font-size: 1rem; cursor: pointer; color: var(--mid); }
+    .cart-item-remove:hover { color: var(--black); }
+
+    /* Shipping progress */
+    .shipping-progress { padding: 14px 24px; border-top: 1px solid var(--grey); }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.72rem; color: var(--mid); margin-bottom: 7px;
+    }
+    .progress-label.reached { color: var(--black); font-weight: 500; }
+    .progress-bar-bg { height: 3px; background: var(--grey); border-radius: 2px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: var(--black); border-radius: 2px; transition: width 0.4s ease; }
+
+    .cart-footer { padding: 20px 24px 24px; border-top: var(--border); }
+    .cart-line { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px; }
+    .cart-line.muted { color: var(--mid); }
+    .cart-line.total {
+      font-family: 'Abril Fatface', serif; font-size: 1.1rem;
+      padding-top: 12px; border-top: 1px solid var(--grey); margin-top: 6px; margin-bottom: 16px;
+    }
+    .checkout-btn {
+      width: 100%; background: var(--black); color: var(--white); border: none;
+      padding: 15px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .checkout-btn:hover { opacity: 0.75; }
+    .checkout-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .cart-empty { text-align: center; padding: 60px 24px; color: var(--mid); }
+    .cart-empty p { font-family: 'DM Serif Display', serif; font-style: italic; }
+
+    /* CHECKOUT OVERLAY */
+    .checkout-overlay {
+      position: fixed; inset: 0;
+      background: rgba(17,17,17,0.9);
+      z-index: 400;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .checkout-overlay.open { opacity: 1; pointer-events: all; }
+    .checkout-box {
+      background: var(--white); width: 100%; max-width: 500px;
+      border: var(--border); padding: 40px;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .checkout-box h2 { font-family: 'Abril Fatface', serif; font-size: 1.5rem; margin-bottom: 28px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); margin-bottom: 5px; }
+    .form-group input {
+      width: 100%; border: 1.5px solid var(--black); background: none;
+      padding: 11px 13px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem; color: var(--black); outline: none;
+    }
+    .form-group input:focus { background: var(--grey); }
+    .form-row { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+    .checkout-lines { border-top: 1px solid var(--grey); padding-top: 14px; margin: 20px 0; }
+    .checkout-line { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--mid); margin-bottom: 6px; }
+    .checkout-line.total {
+      font-family: 'Abril Fatface', serif; font-size: 1.1rem; color: var(--black);
+      padding-top: 10px; border-top: 1px solid var(--grey); margin-top: 8px;
+    }
+    .pay-btn {
+      width: 100%; background: var(--black); color: var(--white); border: none;
+      padding: 15px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .pay-btn:hover { opacity: 0.75; }
+    .cancel-checkout {
+      display: block; text-align: center; margin-top: 12px;
+      font-size: 0.72rem; color: var(--mid); cursor: pointer; text-decoration: underline;
+    }
+
+    /* PRE-SAVE BOEK */
+    .presave-wrap {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 40px;
+      border-bottom: var(--border);
+    }
+    .presave-inner {
+      max-width: 560px;
+      width: 100%;
+    }
+    .presave-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--mid);
+      margin-bottom: 20px;
+    }
+    .presave-title {
+      font-family: 'Abril Fatface', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .presave-body {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--mid);
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+    .presave-form {
+      display: flex;
+      gap: 0;
+      margin-bottom: 32px;
+    }
+    .presave-form input {
+      flex: 1;
+      border: 1.5px solid var(--black);
+      border-right: none;
+      background: none;
+      padding: 14px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--black);
+      outline: none;
+    }
+    .presave-form input:focus { background: var(--grey); }
+    .presave-form button {
+      background: var(--black);
+      color: var(--white);
+      border: 1.5px solid var(--black);
+      padding: 14px 24px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .presave-form button:hover { opacity: 0.75; }
+    .presave-confirm {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--black);
+      margin-bottom: 32px;
+      padding: 14px 0;
+      border-top: 1px solid var(--grey);
+      border-bottom: 1px solid var(--grey);
+    }
+    .presave-specs {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .presave-spec {
+      font-size: 0.78rem;
+      color: var(--mid);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding-left: 12px;
+      border-left: 2px solid var(--grey);
+    }
+
+    /* BOEK */
+    .boek-hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 70vh; border-bottom: var(--border);
+    }
+    .boek-cover {
+      border-right: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      padding: 60px;
+      background: var(--grey);
+    }
+    .boek-cover img {
+      max-width: 300px; width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      display: block;
+    }
+    .boek-info { padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+    .boek-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--mid); margin-bottom: 16px; }
+    .boek-title { font-family: 'Abril Fatface', serif; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; margin-bottom: 24px; }
+    .boek-body { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.05rem; color: var(--mid); line-height: 1.75; margin-bottom: 32px; }
+    .boek-specs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 32px; }
+    .boek-spec { display: flex; gap: 12px; font-size: 0.82rem; }
+    .boek-spec-label { color: var(--mid); width: 110px; flex-shrink: 0; }
+    .boek-price { font-family: 'Abril Fatface', serif; font-size: 2rem; margin-bottom: 20px; }
+    .boek-add-btn {
+      background: var(--black); color: var(--white); border: none;
+      padding: 16px 36px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: opacity 0.15s; align-self: flex-start;
+    }
+    .boek-add-btn:hover { opacity: 0.75; }
+
+    /* BLOG */
+    .blog-header { padding: 60px 40px 40px; border-bottom: var(--border); }
+    .blog-header h1 { font-family: 'Abril Fatface', serif; font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 12px; }
+    .blog-header p { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.05rem; color: var(--mid); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .blog-card {
+      border-right: 1px solid var(--grey); border-bottom: 1px solid var(--grey);
+      padding: 32px; cursor: pointer; transition: background 0.15s;
+    }
+    .blog-card:hover { background: var(--grey); }
+    .blog-card-date { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mid); margin-bottom: 12px; }
+    .blog-card-title { font-family: 'Abril Fatface', serif; font-size: 1.2rem; line-height: 1.2; margin-bottom: 12px; }
+    .blog-card-excerpt { font-size: 0.83rem; color: var(--mid); line-height: 1.6; }
+    .blog-card-tag {
+      display: inline-block; border: 1px solid var(--grey);
+      padding: 3px 10px; font-size: 0.68rem;
+      text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); margin-top: 16px;
+    }
+    .blog-back {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--mid); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: none; border: none;
+      font-family: 'DM Sans', sans-serif; padding: 32px 40px; display: block;
+      border-bottom: 1px solid var(--grey);
+    }
+    .blog-back:hover { color: var(--black); }
+    .blog-article { max-width: 680px; margin: 0 auto; padding: 60px 40px; }
+    .blog-article h1 { font-family: 'Abril Fatface', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 16px; }
+    .blog-article-meta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--grey); }
+    .blog-article p { font-size: 1rem; line-height: 1.8; margin-bottom: 24px; color: #333; }
+    .blog-article h2 { font-family: 'Abril Fatface', serif; font-size: 1.4rem; margin: 36px 0 16px; }
+
+    /* OVER ONS */
+    .over-hero { padding: 80px 40px; border-bottom: var(--border); max-width: 760px; }
+    .over-hero h1 { font-family: 'Abril Fatface', serif; font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 32px; }
+    .over-hero p { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1.1rem; color: var(--mid); line-height: 1.8; margin-bottom: 20px; }
+
+    /* JURIDISCHE PAGINA'S */
+    .legal-page { max-width: 720px; margin: 0 auto; padding: 60px 40px 80px; }
+    .legal-page h1 { font-family: 'Abril Fatface', serif; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 8px; line-height: 1.1; }
+    .legal-page .legal-intro { font-family: 'DM Serif Display', serif; font-style: italic; font-size: 1rem; color: var(--mid); margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--grey); line-height: 1.7; }
+    .legal-page h2 { font-family: 'Abril Fatface', serif; font-size: 1.15rem; margin: 40px 0 12px; }
+    .legal-page p { font-size: 0.92rem; line-height: 1.8; color: #333; margin-bottom: 14px; }
+    .legal-page ul { margin: 0 0 14px 20px; }
+    .legal-page ul li { font-size: 0.92rem; line-height: 1.8; color: #333; margin-bottom: 6px; }
+    .legal-page .legal-meta { font-size: 0.72rem; color: var(--mid); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 32px; }
+
+    /* FOOTER */
+    footer {
+      border-top: var(--border); padding: 40px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .footer-brand { font-family: 'Abril Fatface', serif; font-size: 1.1rem; }
+    .footer-sub { font-size: 0.78rem; color: var(--mid); margin-top: 6px; }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mid); text-decoration: none; }
+    .footer-links a:hover { color: var(--black); }
+    .footer-copy { font-size: 0.72rem; color: var(--mid); align-self: flex-end; }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--black); color: var(--white);
+      padding: 12px 24px; font-size: 0.82rem; letter-spacing: 0.05em;
+      z-index: 500; opacity: 0; transition: all 0.3s;
+      pointer-events: none; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .boek-hero { grid-template-columns: 1fr; }
+      .boek-cover { border-right: none; border-bottom: var(--border); }
+    }
+    @media (max-width: 640px) {
+      header { padding: 0 16px; height: 56px; }
+      nav a { padding: 0 12px; height: 56px; line-height: 56px; font-size: 0.7rem; }
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .blog-grid { grid-template-columns: 1fr; }
+      .modal { grid-template-columns: 1fr; }
+      .cart-panel { width: 100%; }
+      footer { padding: 32px 20px; flex-direction: column; }
+      .over-hero, .blog-header { padding: 40px 20px; }
+      .boek-info { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#" onclick="showPage('illustraties');return false;">De Kantoorcode</a>
+  <nav>
+    <a href="#" class="active" id="nav-illustraties" onclick="showPage('illustraties');return false;">Illustraties</a>
+    <a href="#" id="nav-boek" onclick="showPage('boek');return false;">Boek</a>
+    <a href="#" id="nav-blog" onclick="showPage('blog');return false;">Blog</a>
+    <a href="#" id="nav-over" onclick="showPage('over');return false;">Over ons</a>
+  </nav>
+  <button class="cart-btn" onclick="toggleCart()">
+    Winkelwagen <span class="cart-count" id="cartCount">0</span>
+  </button>
+</header>
+
+<!-- ILLUSTRATIES -->
+<div class="page active" id="page-illustraties">
+  <div class="shipping-bar">
+    Gratis verzending in Nederland vanaf €45
+  </div>
+  <section class="hero">
+    <div>
+      <h1 class="hero-title">Herken je<br>dit van<br>kantoor?</h1>
+      <p class="hero-meta">20 prints — Vierkant formaat — 3 maten</p>
+    </div>
+    <div>
+      <p class="hero-sub">Voor iedereen die al jaren vermoedt dat er op de werkvloer een geheime taal wordt gesproken. De flexibele schil, het betonneren, de feedbacksandwich — het bestaat echt, het heeft een naam, en nu hangt het aan de muur.</p>
+    </div>
+  </section>
+  <div class="section-label">
+    <span>Alle prints</span>
+    <span>€19 · €29 · €45 — excl. verzending</span>
+  </div>
+  <div class="grid" id="printGrid"></div>
+</div>
+
+<!-- BOEK -->
+<div class="page" id="page-boek">
+  <div class="presave-wrap">
+    <div class="presave-inner">
+      <div class="presave-label">Binnenkort beschikbaar</div>
+      <h1 class="presave-title">De Kantoorcode<br>— het boek</h1>
+      <p class="presave-body">550 kantooruitspraken. 30 illustraties. Eén woordenboek voor alles wat op de werkvloer wordt gezegd maar nooit uitgelegd. Het boek is bijna klaar — laat je e-mailadres achter en je bent als eerste op de hoogte.</p>
+      <div class="presave-form" id="presaveForm">
+        <input type="email" id="presaveEmail" placeholder="jouw@email.nl">
+        <button onclick="presaveSend()">Houd me op de hoogte</button>
+      </div>
+      <div class="presave-confirm" id="presaveConfirm" style="display:none;">
+        Genoteerd. We laten het je weten zodra het boek er is.
+      </div>
+      <div class="presave-specs">
+        <div class="presave-spec"><span>550 uitspraken</span></div>
+        <div class="presave-spec"><span>30 illustraties</span></div>
+        <div class="presave-spec"><span>±165 pagina's</span></div>
+        <div class="presave-spec"><span>Softcover</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG -->
+<div class="page" id="page-blog">
+  <div id="blogOverzicht">
+    <div class="blog-header">
+      <h1>Kantoortaal<br>ontcijferd.</h1>
+      <p>Over de taal die we op kantoor spreken maar nooit uitleggen.</p>
+    </div>
+    <div class="blog-grid" id="blogGrid"></div>
+  </div>
+  <div id="blogArtikel" style="display:none;">
+    <button class="blog-back" onclick="closeBlogArtikel()">← Terug naar blog</button>
+    <div class="blog-article" id="blogArtikelContent"></div>
+  </div>
+</div>
+
+<!-- OVER ONS -->
+<div class="page" id="page-over">
+  <div class="over-hero">
+    <h1>Over De Kantoorcode</h1>
+    <p>De Kantoorcode begon als een observatie: op kantoor wordt een taal gesproken die iedereen begrijpt maar niemand uitlegt. Woorden als "betonneren", "de flexibele schil" en "over de schutting gooien" zijn gemeengoed — maar wat betekenen ze eigenlijk?</p>
+    <p>Wij hebben ze allemaal verzameld, ontleed en geïllustreerd. Het resultaat: een woordenboek met 550 uitspraken en artwork dat de kantoorvloer op een nieuwe manier laat zien.</p>
+    <p>Vragen of opmerkingen? Stuur een mail naar <a href="mailto:info@dekantoorcode.nl" style="color:var(--black);">info@dekantoorcode.nl</a></p>
+  </div>
+</div>
+
+<!-- VERZENDING & RETOUR -->
+<div class="page" id="page-verzending">
+  <div class="legal-page">
+    <h1>Verzending & retour</h1>
+    <p class="legal-intro">We sturen elke print met zorg op weg. Niet tevreden? Geen probleem — retourneren is simpel.</p>
+
+    <h2>Verzending</h2>
+    <p>Alle bestellingen worden verstuurd binnen 5 werkdagen na ontvangst van de betaling. Je ontvangt een bevestiging per e-mail zodra je bestelling is verzonden.</p>
+    <p>Wij verzenden met PostNL. Voor bestellingen binnen Nederland geldt een verzendbijdrage van €4,95. Vanaf €45,- besteding is de verzending gratis.</p>
+    <p>Prints worden plat verpakt in een stevige kartonnen envelop zodat ze onbeschadigd aankomen. Grotere formaten (70×70 cm) worden indien nodig opgerold in een koker verzonden.</p>
+
+    <h2>Levertijd</h2>
+    <ul>
+      <li>Nederland: 1–3 werkdagen na verzending</li>
+      <li>België & Duitsland: 3–5 werkdagen na verzending</li>
+    </ul>
+    <p>Bij drukte of feestdagen kan de levertijd iets langer uitvallen. Houd hier rekening mee bij cadeaubestellingen.</p>
+
+    <h2>Retourneren</h2>
+    <p>Niet tevreden met je bestelling? Je kunt je aankoop retourneren binnen <strong>30 dagen na ontvangst</strong>, mits de print onbeschadigd en in originele staat is.</p>
+    <p>Stuur een e-mail naar <a href="mailto:info@dekantoorcode.nl" style="color:var(--black);">info@dekantoorcode.nl</a> met je bestelnummer en de reden van retour. We sturen je vervolgens de retourinstructies.</p>
+    <p>De kosten voor het retourzenden zijn voor rekening van de koper, tenzij de print beschadigd of onjuist geleverd is. In dat geval vergoeden wij de verzendkosten.</p>
+
+    <h2>Beschadigde of onjuiste levering</h2>
+    <p>Is je print beschadigd aangekomen of heb je een verkeerd product ontvangen? Neem binnen 48 uur contact op via <a href="mailto:info@dekantoorcode.nl" style="color:var(--black);">info@dekantoorcode.nl</a> en stuur een foto mee. We zorgen voor een passende oplossing — vervanging of volledige terugbetaling.</p>
+
+    <h2>Terugbetaling</h2>
+    <p>Na ontvangst en controle van het retour wordt het aankoopbedrag binnen 5 werkdagen teruggestort op de rekening waarmee betaald is.</p>
+  </div>
+</div>
+
+<!-- ALGEMENE VOORWAARDEN -->
+<div class="page" id="page-voorwaarden">
+  <div class="legal-page">
+    <h1>Algemene voorwaarden</h1>
+    <p class="legal-intro">De Kantoorcode, gevestigd in Breda, Nederland. KVK-nummer: [invullen]. E-mail: info@dekantoorcode.nl</p>
+
+    <h2>Artikel 1 — Toepasselijkheid</h2>
+    <p>Deze algemene voorwaarden zijn van toepassing op alle aanbiedingen, bestellingen en overeenkomsten via dekantoorcode.nl. Door een bestelling te plaatsen stemt u in met deze voorwaarden.</p>
+
+    <h2>Artikel 2 — Aanbod en prijzen</h2>
+    <p>Alle prijzen op de website zijn in euro's en inclusief btw. De Kantoorcode behoudt zich het recht voor om prijzen te wijzigen. Voor een geplaatste bestelling geldt altijd de prijs zoals vermeld op het moment van bestelling.</p>
+    <p>Aanbiedingen zijn geldig zolang de voorraad strekt en kunnen te allen tijde worden ingetrokken.</p>
+
+    <h2>Artikel 3 — Bestelling en betaling</h2>
+    <p>Een overeenkomst komt tot stand op het moment dat u een betalingsbevestiging ontvangt. Betaling geschiedt via de door Mollie aangeboden betaalmethoden, waaronder iDEAL, creditcard en andere gangbare methoden.</p>
+    <p>Bij niet-tijdige betaling behoudt De Kantoorcode zich het recht voor de bestelling te annuleren.</p>
+
+    <h2>Artikel 4 — Levering</h2>
+    <p>Bestellingen worden binnen 5 werkdagen na ontvangst van de betaling verzonden. De opgegeven levertijden zijn indicatief. Overschrijding van een levertijd geeft geen recht op schadevergoeding of annulering, tenzij de vertraging meer dan 30 dagen bedraagt.</p>
+    <p>Het risico van beschadiging of verlies van producten berust bij De Kantoorcode tot het moment van levering aan de klant.</p>
+
+    <h2>Artikel 5 — Herroepingsrecht</h2>
+    <p>Als consument heeft u het recht om uw aankoop binnen 14 dagen na ontvangst zonder opgave van reden te herroepen (wettelijk herroepingsrecht). Naast dit wettelijke recht hanteert De Kantoorcode een retourperiode van 30 dagen.</p>
+    <p>Om gebruik te maken van het herroepingsrecht dient u dit schriftelijk te melden via info@dekantoorcode.nl. De kosten voor terugzending zijn voor rekening van de koper, tenzij anders overeengekomen.</p>
+    <p>Het herroepingsrecht geldt niet voor producten die op maat gemaakt zijn of die duidelijk persoonlijk van aard zijn.</p>
+
+    <h2>Artikel 6 — Eigendomsvoorbehoud</h2>
+    <p>Alle geleverde producten blijven eigendom van De Kantoorcode totdat volledige betaling heeft plaatsgevonden.</p>
+
+    <h2>Artikel 7 — Intellectueel eigendom</h2>
+    <p>Alle artwork, illustraties, teksten en overige content op dekantoorcode.nl zijn eigendom van De Kantoorcode en beschermd door auteursrecht. Het is niet toegestaan content te kopiëren, reproduceren, verspreiden of commercieel te gebruiken zonder voorafgaande schriftelijke toestemming.</p>
+    <p>Gekochte prints zijn uitsluitend bestemd voor persoonlijk, niet-commercieel gebruik.</p>
+
+    <h2>Artikel 8 — Aansprakelijkheid</h2>
+    <p>De Kantoorcode is niet aansprakelijk voor indirecte schade, gevolgschade of gederfde winst. De aansprakelijkheid van De Kantoorcode is in alle gevallen beperkt tot het bedrag van de betreffende bestelling.</p>
+
+    <h2>Artikel 9 — Privacy</h2>
+    <p>Persoonsgegevens worden uitsluitend gebruikt voor de verwerking van bestellingen en worden niet aan derden verstrekt, tenzij dit noodzakelijk is voor de uitvoering van de overeenkomst (zoals bezorgdiensten). De Kantoorcode handelt in overeenstemming met de Algemene Verordening Gegevensbescherming (AVG).</p>
+
+    <h2>Artikel 10 — Geschillen en toepasselijk recht</h2>
+    <p>Op alle overeenkomsten is Nederlands recht van toepassing. Geschillen worden bij voorkeur in onderling overleg opgelost. Indien dit niet lukt, wordt het geschil voorgelegd aan de bevoegde rechter in het arrondissement Zeeland-West-Brabant.</p>
+    <p>Consumenten kunnen ook terecht bij het Europees ODR-platform: <a href="https://ec.europa.eu/consumers/odr" style="color:var(--black);" target="_blank">ec.europa.eu/consumers/odr</a>.</p>
+
+    <p class="legal-meta" style="margin-top:48px;">Versie mei 2025 · De Kantoorcode, Breda</p>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <div class="footer-brand">De Kantoorcode</div>
+    <div class="footer-sub">Artwork & woordenboek over kantoortaal</div>
+  </div>
+  <div class="footer-links">
+    <a href="mailto:info@dekantoorcode.nl">info@dekantoorcode.nl</a>
+    <a href="#" onclick="showPage('verzending');return false;">Verzending & retour</a>
+    <a href="#" onclick="showPage('voorwaarden');return false;">Algemene voorwaarden</a>
+  </div>
+  <div class="footer-copy">© 2025 De Kantoorcode</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-img-section">
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" draggable="false">
+      </div>
+      <div class="sfeer-wrap">
+        <div class="sfeer-inner">
+          <div class="sfeer-frame">
+            <img id="modalImgSfeer" src="" alt="" draggable="false">
+          </div>
+          <div class="sfeer-label">Sfeerimpressie — geleverd zonder lijst</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc">Vierkante print op 250g kunstdruk papier. Scherp gedrukt, past in elke standaard lijst.<br><strong>Geleverd zonder lijst.</strong></p>
+      <div class="size-label">Kies formaat</div>
+      <div class="size-options">
+        <button class="size-btn active" onclick="selectSize(this,'30x30',19)">30×30 cm<span>€19</span></button>
+        <button class="size-btn" onclick="selectSize(this,'50x50',29)">50×50 cm<span>€29</span></button>
+        <button class="size-btn" onclick="selectSize(this,'70x70',45)">70×70 cm<span>€45</span></button>
+      </div>
+      <button class="add-btn" onclick="addToCart()">Toevoegen aan winkelwagen</button>
+      <p class="modal-note">Verzendkosten €4,95 · Gratis verzending vanaf €45 · Levertijd 3–5 werkdagen</p>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>Winkelwagen</h2>
+    <button class="close-cart" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty"><p>Je winkelwagen is leeg.</p></div>
+  </div>
+  <div class="shipping-progress" id="shippingProgress" style="display:none;">
+    <div class="progress-label" id="progressLabel">
+      <span id="progressText"></span>
+      <span>Gratis verzending</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-line muted"><span>Subtotaal</span><span id="cartSubtotal">€0</span></div>
+    <div class="cart-line muted"><span>Verzending</span><span id="cartShipping">€4,95</span></div>
+    <div class="cart-line total"><span>Totaal</span><span id="cartTotal">€0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>Bestellen & betalen</button>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div class="checkout-overlay" id="checkoutOverlay">
+  <div class="checkout-box">
+    <h2>Bestelling afronden</h2>
+    <div class="form-group"><label>Naam</label><input type="text" id="custName" placeholder="Voor- en achternaam"></div>
+    <div class="form-group"><label>E-mailadres</label><input type="email" id="custEmail" placeholder="jouw@email.nl"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Straat & huisnummer</label><input type="text" id="custStreet" placeholder="Kerkstraat 12"></div>
+      <div class="form-group"><label>Postcode</label><input type="text" id="custPostal" placeholder="1234 AB"></div>
+    </div>
+    <div class="form-group"><label>Woonplaats</label><input type="text" id="custCity" placeholder="Amsterdam"></div>
+    <div class="checkout-lines">
+      <div class="checkout-line"><span>Subtotaal</span><span id="coSubtotal">€0</span></div>
+      <div class="checkout-line"><span>Verzending</span><span id="coShipping">€4,95</span></div>
+      <div class="checkout-line total"><span>Te betalen</span><span id="coTotal">€0</span></div>
+    </div>
+    <button class="pay-btn" onclick="startPayment()">Betalen via iDEAL →</button>
+    <span class="cancel-checkout" onclick="closeCheckout()">Terug naar winkelwagen</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const THRESHOLD = 45;
+const SHIP_COST = 4.95;
+
+const prints = [
+    { id:'feedback_sandwich', title:'Feedback sandwich', file:'images/Feedback_sandwich.png' },
+  { id:'flexibele_schil', title:'De flexibele schil', file:'images/Flexibele_schil.png' },
+  { id:'brainstorm', title:'Brainstorm', file:'images/Brainstorm.png' },
+  { id:'bottleneck', title:'Bottleneck', file:'images/Bottleneck.png' },
+  { id:'personeel_snoeien', title:'Personeel snoeien', file:'images/Personeel_snoeien.png' },
+  { id:'no_brainer', title:'No-brainer', file:'images/19122024NoBrainer.png' },
+  { id:'weekend_tillen', title:'Over het weekend tillen', file:'images/Over_het_weekend_tillen.png' },
+  { id:'vloeibaar', title:'Onder druk wordt alles vloeibaar', file:'images/Onder_Druk_Wordt_Alles_Vloeibaar.png' },
+  { id:'office_juice', title:'Office Juice', file:'images/Office_Juice.png' },
+  { id:'hero', title:'Hero of the week', file:'images/Hero.png' },
+  { id:'schutting', title:'Over de schutting', file:'images/Over_de_schutting.png' },
+  { id:'sparren', title:'Sparren', file:'images/Sparren.png' },
+];
+
+const blogPosts = [
+  {
+    id:'corporate-catfish', date:'23 juni 2025', tag:'Kantoortaal',
+    title:'De corporate catfish: het bedrijf dat zichzelf beter voordoet dan het is',
+    excerpt:'Je onderbuik probeerde je het al te vertellen. Je wilde niet luisteren. De tafeltennistafel, de kantoortuin en de espressomachine zagen er als z\'n vibe uit tijdens de eerste kennismaking, dat je tekende.',
+    content:`<h1>De corporate catfish: het bedrijf dat zichzelf beter voordoet dan het is</h1>
+    <div class="blog-article-meta">23 juni 2025 · Kantoortaal</div>
+    <p>Je onderbuik probeerde je het al te vertellen. Je wilde niet luisteren. De tafeltennistafel, de kantoortuin en de espressomachine zagen er als z'n vibe uit tijdens de eerste kennismaking, dat je tekende. Welkom bij de corporate catfish. Had je maar geluisterd.</p>
+    <h2>Wat is een corporate catfish?</h2>
+    <p>Een corporate catfish is een organisatie die zichzelf in de etalage zet als iets wat ze niet is. Niet per se met opzet — en dat maakt het eigenlijk erger. Ze geloven er zelf in. De missie staat met dikke letters gedrukt op de muur van de kantoortuin. De waarden staan in een spreadsheet of Word-document dat voor het laatst werd geopend in 2019. En de eindbaas begint zijn townhall meeting met de zoveelste herhaling van de visie, die ondertussen zo vaak is herhaald dat niemand er nog naar luistert.</p>
+    <h2>Hoe herken je ze?</h2>
+    <p>Voor de goede orde, zullen we wat voorbeelden met achterliggende problemen geven.</p>
+    <p><strong>"We werken ook vanuit huis."</strong><br>Wel pas na 17:00.</p>
+    <p><strong>"Hier kun je echt doorgroeien."</strong><br>De persoon boven jou zit er al tien jaar. Hij heet Ernst. Ernst gaat nergens heen.</p>
+    <p><strong>"We geloven in werk-privébalans."</strong><br>Net zoals in eenhoorns, potten met goud aan het einde van de regenboog en dat er nog een seizoen van The Office komt.</p>
+    <p><strong>"Bij ons heb je de ruimte om jezelf te zijn."</strong><br>Zolang jezelf toevallig goed past binnen onze zorgvuldig gecureerde kantoorcultuur.</p>
+    <p><strong>"Bij ons is er altijd ruimte voor een goed gesprek."</strong><br>Met de bedrijfspsycholoog als het eigenlijk al te laat is.</p>
+    <p>Het mechanisme achter deze uitspraken is niet nieuw. Taal wordt al eeuwen ingezet om een verhoogde perceptie van de werkelijkheid te creëren. Angst voor confrontatie wordt verpakt in positiviteit. Feedforward in plaats van feedback. Flexibilisering van het personeelsbestand in plaats van ontslag. De woorden veranderen, de boodschap niet.</p>
+    <h2>Waarom happen we er toch in?</h2>
+    <p>Omdat we willen geloven dat het deze keer anders is. Omdat de recruiter zo enthousiast klonk. Omdat hoop een slechte detector is voor rode vlaggen. En eerlijk gezegd — omdat de espressomachine er echt goed uitzag.</p>
+    <h2>Wat doe je eraan?</h2>
+    <p>Luister naar je onderbuikgevoel. Die heeft het ontzettend vaak bij het juiste eind. Niet voor niets waarschuwde hij je al bij de eerste kennismaking, toen de tafeltennistafel net iets te nadrukkelijk in het zicht stond.</p>
+    <p>En als je er toch al inzit: herken de taal. Want als je begrijpt wat er gezegd wordt, begrijp je ook wat er bedoeld wordt. Dat is precies waarvoor dit woordenboek bestaat.</p>
+    <p>De corporate catfish staat in De Kantoorcode, samen met 549 andere termen die je waarschijnlijk vandaag nog hoort.</p>`
+  },
+];
+
+let cart = [];
+let currentPrint = null;
+let currentSize = '30x30';
+let currentPrice = 19;
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  // Nav highlight alleen voor hoofdpagina's
+  const navEl = document.getElementById('nav-' + page);
+  if (navEl) navEl.classList.add('active');
+  window.scrollTo(0, 0);
+  if (page === 'blog') {
+    document.getElementById('blogOverzicht').style.display = 'block';
+    document.getElementById('blogArtikel').style.display = 'none';
+  }
+}
+
+function renderGrid() {
+  document.getElementById('printGrid').innerHTML = prints.map(p => `
+    <div class="card" onclick="openModal('${p.id}')">
+      <div class="card-img-wrap">
+        <img src="${p.file}" alt="${p.title}" loading="lazy" draggable="false">
+      </div>
+      <div class="card-body">
+        <div class="card-title">${p.title}</div>
+        <div class="card-price">Vanaf €19</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderBlog() {
+  document.getElementById('blogGrid').innerHTML = blogPosts.map(p => `
+    <div class="blog-card" onclick="openBlogArtikel('${p.id}')">
+      <div class="blog-card-date">${p.date}</div>
+      <div class="blog-card-title">${p.title}</div>
+      <div class="blog-card-excerpt">${p.excerpt}</div>
+      <span class="blog-card-tag">${p.tag}</span>
+    </div>
+  `).join('');
+}
+
+function openBlogArtikel(id) {
+  const post = blogPosts.find(p => p.id === id);
+  document.getElementById('blogOverzicht').style.display = 'none';
+  document.getElementById('blogArtikel').style.display = 'block';
+  document.getElementById('blogArtikelContent').innerHTML = post.content;
+  window.scrollTo(0, 0);
+}
+
+function closeBlogArtikel() {
+  document.getElementById('blogOverzicht').style.display = 'block';
+  document.getElementById('blogArtikel').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+function openModal(id) {
+  currentPrint = prints.find(p => p.id === id);
+  currentSize = '30x30'; currentPrice = 19;
+  document.getElementById('modalImg').src = currentPrint.file;
+  document.getElementById('modalImgSfeer').src = currentPrint.file;
+  document.getElementById('modalTitle').textContent = currentPrint.title;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.size-btn').classList.add('active');
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function selectSize(btn, size, price) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentSize = size; currentPrice = price;
+}
+
+function fmt(n) { return '€' + n.toFixed(2).replace('.', ','); }
+function calcSub() { return cart.reduce((s,i) => s + i.price * i.qty, 0); }
+function calcShip(sub) { return sub >= THRESHOLD ? 0 : SHIP_COST; }
+
+function addToCart() {
+  if (!currentPrint) return;
+  const ex = cart.find(i => i.id === currentPrint.id && i.size === currentSize);
+  if (ex) ex.qty++; else cart.push({...currentPrint, size: currentSize, price: currentPrice, qty: 1});
+  updateCartUI();
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  showToast(`"${currentPrint.title}" toegevoegd`);
+  toggleCart(true);
+}
+
+function addBoekToCart() {
+  const ex = cart.find(i => i.id === 'boek');
+  if (ex) ex.qty++;
+  else cart.push({ id:'boek', title:'De Kantoorcode — het boek', file:'images/omslag.jpg', size:'Softcover', price:22.50, qty:1 });
+  updateCartUI();
+  showToast('"De Kantoorcode" toegevoegd');
+  toggleCart(true);
+}
+
+function removeFromCart(id, size) {
+  cart = cart.filter(i => !(i.id === id && i.size === size));
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const sub = calcSub();
+  const ship = calcShip(sub);
+  const total = sub + ship;
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartSubtotal').textContent = fmt(sub);
+  document.getElementById('cartShipping').textContent = ship === 0 ? 'Gratis 🎉' : fmt(ship);
+  document.getElementById('cartTotal').textContent = fmt(total);
+  document.getElementById('coSubtotal').textContent = fmt(sub);
+  document.getElementById('coShipping').textContent = ship === 0 ? 'Gratis' : fmt(ship);
+  document.getElementById('coTotal').textContent = fmt(total);
+  document.getElementById('checkoutBtn').disabled = cart.length === 0;
+
+  // Progress bar
+  const prog = document.getElementById('shippingProgress');
+  if (cart.length > 0) {
+    prog.style.display = 'block';
+    const pct = Math.min((sub / THRESHOLD) * 100, 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    if (sub >= THRESHOLD) {
+      document.getElementById('progressText').textContent = 'Je hebt gratis verzending! 🎉';
+      document.getElementById('progressLabel').classList.add('reached');
+    } else {
+      const rem = fmt(THRESHOLD - sub).replace('€','€');
+      document.getElementById('progressText').textContent = `Nog ${fmt(THRESHOLD - sub)} voor gratis verzending`;
+      document.getElementById('progressLabel').classList.remove('reached');
+    }
+  } else { prog.style.display = 'none'; }
+
+  // Items
+  const el = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    el.innerHTML = '<div class="cart-empty"><p>Je winkelwagen is leeg.</p></div>';
+  } else {
+    el.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <img src="${item.file}" alt="${item.title}" draggable="false">
+        <div class="cart-item-info">
+          <div class="cart-item-title">${item.title}</div>
+          <div class="cart-item-meta">${item.size} · ${fmt(item.price)} · ${item.qty}×</div>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart('${item.id}','${item.size}')">✕</button>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleCart(forceOpen) {
+  const p = document.getElementById('cartPanel');
+  if (forceOpen === true) p.classList.add('open'); else p.classList.toggle('open');
+}
+
+function openCheckout() {
+  document.getElementById('cartPanel').classList.remove('open');
+  document.getElementById('checkoutOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  toggleCart(true);
+}
+
+async function startPayment() {
+  const name = document.getElementById('custName').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  const street = document.getElementById('custStreet').value.trim();
+  const postal = document.getElementById('custPostal').value.trim();
+  const city = document.getElementById('custCity').value.trim();
+  if (!name||!email||!street||!postal||!city) { showToast('Vul alle velden in'); return; }
+  const sub = calcSub(); const total = sub + calcShip(sub);
+  const btn = document.querySelector('.pay-btn');
+  btn.textContent = 'Betaling aanmaken…'; btn.disabled = true;
+  try {
+    const res = await fetch('/api/create-payment', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ amount:total, description:`De Kantoorcode — ${cart.length} artikel(en)`,
+        customer:{name,email,street,postal,city},
+        items: cart.map(i=>({title:i.title,size:i.size,price:i.price,qty:i.qty}))
+      })
+    });
+    const data = await res.json();
+    if (data.checkoutUrl) window.location.href = data.checkoutUrl;
+    else throw new Error();
+  } catch(e) {
+    showToast('Fout bij betaling. Probeer opnieuw.');
+    btn.textContent='Betalen via iDEAL →'; btn.disabled=false;
+  }
+}
+
+function presaveSend() {
+  const email = document.getElementById('presaveEmail').value.trim();
+  if (!email || !email.includes('@')) { showToast('Vul een geldig e-mailadres in'); return; }
+  // Sla op in localStorage als backup, stuur ook naar server
+  fetch('/api/presave', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email })
+  }).catch(() => {}); // Stil falen — bevestiging tonen we altijd
+  document.getElementById('presaveForm').style.display = 'none';
+  document.getElementById('presaveConfirm').style.display = 'block';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+document.addEventListener('contextmenu', e => { if(e.target.tagName==='IMG') e.preventDefault(); });
+document.addEventListener('dragstart', e => { if(e.target.tagName==='IMG') e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey||e.metaKey) && ['s','u','p'].includes(e.key.toLowerCase())) e.preventDefault();
+});
+
+renderGrid();
+renderBlog();
+</script>
+</body>
+</html>

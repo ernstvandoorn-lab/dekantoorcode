@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bedankt! — De Kantoorcode</title>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f9f7f3;
+      color: #111;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 2px solid #111;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Abril Fatface', serif;
+      font-size: 1.5rem;
+      text-decoration: none;
+      color: #111;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .content { max-width: 480px; }
+    h1 {
+      font-family: 'Abril Fatface', serif;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+    p {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    a {
+      display: inline-block;
+      border: 2px solid #111;
+      padding: 14px 32px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      color: #111;
+      transition: all 0.15s;
+    }
+    a:hover { background: #111; color: #f9f7f3; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="/">De Kantoorcode</a>
+  </header>
+  <main>
+    <div class="content">
+      <h1>Bedankt voor je bestelling.</h1>
+      <p>Je ontvangt zo meteen een bevestiging per e-mail. We gaan aan de slag met je print en bezorgen hem zo snel mogelijk.</p>
+      <a href="/">Terug naar de shop</a>
+    </div>
+  </main>
+</body>
+</html>
