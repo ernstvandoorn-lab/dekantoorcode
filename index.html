@@ -1151,7 +1151,7 @@ async function startPayment() {
   const btn = document.querySelector('.pay-btn');
   btn.textContent = 'Betaling aanmaken…'; btn.disabled = true;
   try {
-    const res = await fetch('/api/create-payment', {
+    const res = await fetch('https://kantoorcode-backend-production.up.railway.app/api/create-payment', {
       method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ amount:total, description:`De Kantoorcode — ${cart.length} artikel(en)`,
         customer:{name,email,street,postal,city},
@@ -1171,7 +1171,7 @@ function presaveSend() {
   const email = document.getElementById('presaveEmail').value.trim();
   if (!email || !email.includes('@')) { showToast('Vul een geldig e-mailadres in'); return; }
   // Sla op in localStorage als backup, stuur ook naar server
-  fetch('/api/presave', {
+  fetch('https://kantoorcode-backend-production.up.railway.app/api/presave', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email })
